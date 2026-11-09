@@ -741,7 +741,7 @@ a {
 .process-explain {
   display: flex;
   align-items: flex-start;
-  height: 130px;
+  height: 190px;
   overflow: hidden;
   padding-bottom: 0;
   opacity: 0;
