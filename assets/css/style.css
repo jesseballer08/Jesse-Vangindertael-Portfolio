@@ -835,6 +835,9 @@ a {
 .showcase-media.is-wide {
   max-width: 820px !important;
 }
+.showcase-media.is-compact {
+  max-width: 420px !important;
+}
 
 /* Variant B — large image right, copy left, reversed order */
 .showcase--b {
