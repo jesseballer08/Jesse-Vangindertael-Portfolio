@@ -848,6 +848,7 @@ a {
 }
 .showcase--b .showcase-media { order: 2; aspect-ratio: 4 / 3; }
 .showcase--b .showcase-copy { order: 1; }
+.showcase--b.is-media-wide { grid-template-columns: 0.85fr 1.3fr; }
 
 /* Variant C — full-width wide image, copy below */
 .showcase--c {
