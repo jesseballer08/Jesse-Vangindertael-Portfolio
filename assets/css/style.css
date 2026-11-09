@@ -823,7 +823,7 @@ a {
 .showcase--a {
   grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
 }
-.showcase--a .showcase-media { aspect-ratio: 3 / 4; max-width: 320px; }
+.showcase--a .showcase-media { aspect-ratio: 3 / 4; max-width: 480px; }
 
 .showcase-media.is-natural {
   aspect-ratio: auto;
