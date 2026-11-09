@@ -826,7 +826,7 @@ a {
 .showcase--a .showcase-media { aspect-ratio: 3 / 4; max-width: 480px; }
 
 .showcase-media.is-natural {
-  aspect-ratio: auto;
+  aspect-ratio: auto !important;
 }
 .showcase-media.is-natural img {
   height: auto;
