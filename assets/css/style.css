@@ -781,7 +781,7 @@ a {
 .showcase-media {
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--line);
 }
 
