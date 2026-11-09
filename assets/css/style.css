@@ -832,6 +832,9 @@ a {
   height: auto;
   object-fit: contain;
 }
+.showcase-media.is-wide {
+  max-width: 640px !important;
+}
 
 /* Variant B — large image right, copy left, reversed order */
 .showcase--b {
