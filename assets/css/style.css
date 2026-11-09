@@ -825,6 +825,14 @@ a {
 }
 .showcase--a .showcase-media { aspect-ratio: 3 / 4; max-width: 320px; }
 
+.showcase-media.is-natural {
+  aspect-ratio: auto;
+}
+.showcase-media.is-natural img {
+  height: auto;
+  object-fit: contain;
+}
+
 /* Variant B — large image right, copy left, reversed order */
 .showcase--b {
   grid-template-columns: 1fr 1.15fr;
