@@ -705,7 +705,7 @@ a {
 .process-step {
   display: block;
   position: relative;
-  padding: 56px 64px 70px 28px;
+  padding: 56px 64px 32px 28px;
   border-right: 1px solid var(--line);
   color: var(--fg);
 }
@@ -738,36 +738,12 @@ a {
   margin: 0;
 }
 
-.process-thumb {
-  position: relative;
-  width: 100%;
-  margin: 0 auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--line);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.process-step:hover .process-thumb,
-.process-step:focus-within .process-thumb {
-  opacity: 1;
-}
-
-.process-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .process-explain {
   display: flex;
   align-items: flex-end;
-  height: 400px;
+  height: 130px;
   overflow: hidden;
-  padding-bottom: 28px;
+  padding-bottom: 0;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -786,6 +762,106 @@ a {
 
 .process-number { transition: transform 0.2s ease; }
 .process-step:hover .process-number { transform: translateX(4px); }
+
+/* ---------- Project showcase (varied gallery) ---------- */
+
+.project-showcase {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.showcase {
+  display: grid;
+  align-items: center;
+  gap: 48px;
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+}
+
+.showcase-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-index {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  color: var(--fg);
+  margin: 0 0 20px;
+}
+
+.showcase-copy h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 30px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+
+.showcase-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 42ch;
+  margin: 0;
+}
+
+/* Variant A — small portrait image, copy beside it */
+.showcase--a {
+  grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
+}
+.showcase--a .showcase-media { aspect-ratio: 3 / 4; max-width: 320px; }
+
+/* Variant B — large image right, copy left, reversed order */
+.showcase--b {
+  grid-template-columns: 1fr 1.15fr;
+}
+.showcase--b .showcase-media { order: 2; aspect-ratio: 4 / 3; }
+.showcase--b .showcase-copy { order: 1; }
+
+/* Variant C — full-width wide image, copy below */
+.showcase--c {
+  grid-template-columns: 1fr;
+}
+.showcase--c .showcase-media { aspect-ratio: 21 / 9; width: 100%; }
+.showcase--c .showcase-copy { max-width: 620px; }
+
+/* Variant D — tall portrait image, copy beside, reversed order */
+.showcase--d {
+  grid-template-columns: 1fr 0.9fr;
+}
+.showcase--d .showcase-media { order: 2; aspect-ratio: 3 / 4; }
+.showcase--d .showcase-copy { order: 1; }
+
+/* Variant E — large square image, narrower copy column */
+.showcase--e {
+  grid-template-columns: 1.3fr 0.7fr;
+}
+.showcase--e .showcase-media { aspect-ratio: 4 / 3; }
+
+@media (max-width: 860px) {
+  .showcase {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+    padding: 48px 0;
+  }
+  .showcase-media { order: 1 !important; max-width: none !important; aspect-ratio: 4 / 3 !important; }
+  .showcase-copy { order: 2 !important; }
+  .showcase-index { font-size: 40px; margin-bottom: 12px; }
+}
 
 /* ---------- Footer ---------- */
 
