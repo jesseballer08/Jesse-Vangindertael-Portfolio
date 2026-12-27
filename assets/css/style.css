@@ -441,6 +441,7 @@ a {
 
 .tag-list li {
   font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   border: none;
@@ -448,8 +449,8 @@ a {
   padding: 8px 16px;
   background: var(--bg);
   color: #fff;
-  box-shadow: 6px 6px 14px rgba(23, 23, 26, 0.12), -6px -6px 14px rgba(255, 255, 255, 0.9);
-  text-shadow: 1px 1px 1px rgba(23, 23, 26, 0.28), -1px -1px 1px rgba(255, 255, 255, 0.65);
+  box-shadow: 6px 6px 14px rgba(23, 23, 26, 0.14), -6px -6px 14px rgba(255, 255, 255, 0.9);
+  text-shadow: 1.5px 1.5px 1px rgba(23, 23, 26, 0.55), -1px -1px 1px rgba(255, 255, 255, 0.95);
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
   cursor: default;
   animation: tag-rise 0.5s ease both, tag-float 3.6s ease-in-out infinite;
