@@ -443,11 +443,14 @@ a {
   font-size: 13px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: 999px;
   padding: 8px 16px;
-  color: var(--muted);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: var(--bg);
+  color: #fff;
+  box-shadow: 6px 6px 14px rgba(23, 23, 26, 0.12), -6px -6px 14px rgba(255, 255, 255, 0.9);
+  text-shadow: 1px 1px 1px rgba(23, 23, 26, 0.28), -1px -1px 1px rgba(255, 255, 255, 0.65);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
   cursor: default;
   animation: tag-rise 0.5s ease both, tag-float 3.6s ease-in-out infinite;
 }
@@ -464,7 +467,8 @@ a {
 .tag-list li:hover {
   background: var(--fg);
   color: var(--bg);
-  border-color: var(--fg);
+  text-shadow: none;
+  box-shadow: inset 4px 4px 9px rgba(0, 0, 0, 0.4), inset -4px -4px 9px rgba(255, 255, 255, 0.06);
   animation-play-state: running, paused;
 }
 
