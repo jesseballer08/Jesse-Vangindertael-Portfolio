@@ -841,6 +841,22 @@ a {
 .showcase-media.is-xwide {
   max-width: 920px !important;
 }
+.showcase-media.is-duo {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: none;
+  overflow: visible;
+  max-width: 560px !important;
+}
+.showcase-media.is-duo img {
+  width: auto;
+  height: auto;
+  max-width: 48%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 10px;
+}
 
 /* Variant B — large image right, copy left, reversed order */
 .showcase--b {
