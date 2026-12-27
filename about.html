@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=39">
+<link rel="stylesheet" href="assets/css/style.css?v=40">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 </head>
 <body>
@@ -55,7 +55,7 @@
   <section class="about-3d-section">
     <p class="process-eyebrow">New skill — work in progress</p>
     <div class="about-3d-canvas" id="about-three" aria-hidden="true"></div>
-    <p class="about-3d-caption">A small Three.js experiment — a rotating wireframe, built while learning Vue.js and Three.js alongside this semester's coursework.</p>
+    <p class="about-3d-caption">An interactive Three.js skills cloud — drag to spin it, or let it rotate on its own. Built while learning Vue.js and Three.js alongside this semester's coursework.</p>
   </section>
 </main>
 
@@ -135,52 +135,100 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-  import * as THREE from "https://unpkg.com/three@0.160.1/build/three.module.js";
+  import * as THREE from "three";
+  import { CSS3DRenderer, CSS3DObject } from "three/addons/renderers/CSS3DRenderer.js";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
   const container = document.getElementById("about-three");
 
   if (container && window.WebGLRenderingContext) {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.z = 6;
+    const skills = ["Figma", "HTML / CSS / JavaScript", "Webflow", "Vue.js", "Three.js", "UX Design"];
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    container.appendChild(renderer.domElement);
+    const width = container.clientWidth;
+    const height = container.clientHeight;
 
-    const group = new THREE.Group();
-    scene.add(group);
+    const camera = new THREE.PerspectiveCamera(50, width / height, 1, 4000);
+    camera.position.z = 650;
+
+    // WebGL layer — a wireframe "core" sitting inside the skill cloud
+    const glScene = new THREE.Scene();
+    const glRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    glRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    glRenderer.setSize(width, height);
+    glRenderer.domElement.style.position = "absolute";
+    glRenderer.domElement.style.inset = "0";
+    container.appendChild(glRenderer.domElement);
 
     const core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.9, 1),
-      new THREE.MeshBasicMaterial({ color: 0x17171a, wireframe: true, transparent: true, opacity: 0.85 })
+      new THREE.IcosahedronGeometry(115, 1),
+      new THREE.MeshBasicMaterial({ color: 0x17171a, wireframe: true, transparent: true, opacity: 0.8 })
     );
-    group.add(core);
+    glScene.add(core);
 
     const accent = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.3, 0),
-      new THREE.MeshBasicMaterial({ color: 0xc1502e, wireframe: true, transparent: true, opacity: 0.35 })
+      new THREE.IcosahedronGeometry(145, 0),
+      new THREE.MeshBasicMaterial({ color: 0xc1502e, wireframe: true, transparent: true, opacity: 0.3 })
     );
-    group.add(accent);
+    glScene.add(accent);
 
-    let targetX = 0, targetY = 0;
-    container.addEventListener("pointermove", (e) => {
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.6;
-    });
+    // CSS3D layer — the actual skill labels, placed on a sphere around the core
+    const cssScene = new THREE.Scene();
+    const cssRenderer = new CSS3DRenderer();
+    cssRenderer.setSize(width, height);
+    cssRenderer.domElement.style.position = "absolute";
+    cssRenderer.domElement.style.inset = "0";
+    container.appendChild(cssRenderer.domElement);
+
+    const labelRadius = 230;
+    const labelGroup = new THREE.Group();
+    cssScene.add(labelGroup);
+
+    const sampleCount = skills.length;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < sampleCount; i++) {
+      const text = skills[i % skills.length];
+      const y = (i * (2 / sampleCount)) - 1 + (1 / sampleCount);
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const phi = i * goldenAngle;
+      const position = new THREE.Vector3(Math.cos(phi) * r, y, Math.sin(phi) * r).multiplyScalar(labelRadius);
+
+      const el = document.createElement("div");
+      el.className = "tag3d-label";
+      el.textContent = text;
+
+      const label = new CSS3DObject(el);
+      label.position.copy(position);
+      labelGroup.add(label);
+    }
+
+    const controls = new OrbitControls(camera, cssRenderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.rotateSpeed = 0.55;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.1;
 
     function animate() {
       requestAnimationFrame(animate);
-      group.rotation.y += 0.0032;
-      group.rotation.x += 0.0014;
-      group.rotation.y += (targetX - group.rotation.y) * 0.0;
-      camera.position.x += (targetX - camera.position.x) * 0.05;
-      camera.position.y += (-targetY - camera.position.y) * 0.05;
-      camera.lookAt(scene.position);
-      renderer.render(scene, camera);
+      core.rotation.y += 0.0015;
+      core.rotation.x += 0.0008;
+      accent.rotation.y -= 0.001;
+      labelGroup.children.forEach((label) => label.lookAt(camera.position));
+      controls.update();
+      glRenderer.render(glScene, camera);
+      cssRenderer.render(cssScene, camera);
     }
     animate();
 
@@ -188,7 +236,8 @@
       if (!container.clientWidth) return;
       camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      glRenderer.setSize(container.clientWidth, container.clientHeight);
+      cssRenderer.setSize(container.clientWidth, container.clientHeight);
     });
   }
 </script>
