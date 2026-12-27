@@ -785,7 +785,8 @@ a {
   background: var(--line);
 }
 
-.showcase-media img {
+.showcase-media img,
+.showcase-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -828,7 +829,8 @@ a {
 .showcase-media.is-natural {
   aspect-ratio: auto !important;
 }
-.showcase-media.is-natural img {
+.showcase-media.is-natural img,
+.showcase-media.is-natural video {
   height: auto;
   object-fit: contain;
 }
