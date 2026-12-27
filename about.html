@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=40">
+<link rel="stylesheet" href="assets/css/style.css?v=41">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 </head>
 <body>
@@ -138,6 +138,8 @@
   import * as THREE from "three";
   import { CSS3DRenderer, CSS3DObject } from "three/addons/renderers/CSS3DRenderer.js";
   import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import { FontLoader } from "three/addons/loaders/FontLoader.js";
+  import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 
   const container = document.getElementById("about-three");
 
@@ -150,7 +152,7 @@
     const camera = new THREE.PerspectiveCamera(50, width / height, 1, 4000);
     camera.position.z = 650;
 
-    // WebGL layer — a wireframe "core" sitting inside the skill cloud
+    // WebGL layer — a halo wireframe around an extruded "JV." monogram core
     const glScene = new THREE.Scene();
     const glRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     glRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -159,17 +161,54 @@
     glRenderer.domElement.style.inset = "0";
     container.appendChild(glRenderer.domElement);
 
-    const core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(115, 1),
-      new THREE.MeshBasicMaterial({ color: 0x17171a, wireframe: true, transparent: true, opacity: 0.8 })
-    );
-    glScene.add(core);
+    glScene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    keyLight.position.set(180, 220, 260);
+    glScene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xc1502e, 0.35);
+    fillLight.position.set(-220, -120, 140);
+    glScene.add(fillLight);
 
     const accent = new THREE.Mesh(
       new THREE.IcosahedronGeometry(145, 0),
       new THREE.MeshBasicMaterial({ color: 0xc1502e, wireframe: true, transparent: true, opacity: 0.3 })
     );
     glScene.add(accent);
+
+    let monogram = null;
+    const fontLoader = new FontLoader();
+    fontLoader.load("https://unpkg.com/three@0.160.1/examples/fonts/helvetiker_bold.typeface.json", (font) => {
+      const geometry = new TextGeometry("JV.", {
+        font,
+        size: 60,
+        height: 22,
+        curveSegments: 8,
+        bevelEnabled: true,
+        bevelThickness: 1.6,
+        bevelSize: 1.2,
+        bevelSegments: 3,
+      });
+      geometry.computeBoundingBox();
+      const box = geometry.boundingBox;
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+      geometry.translate(-center.x, -center.y, -center.z);
+
+      const width3d = box.max.x - box.min.x;
+      const scale = 190 / width3d;
+
+      const material = new THREE.MeshStandardMaterial({ color: 0xc1502e, roughness: 0.4, metalness: 0.12 });
+      monogram = new THREE.Mesh(geometry, material);
+      monogram.scale.setScalar(scale);
+      glScene.add(monogram);
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geometry, 25),
+        new THREE.LineBasicMaterial({ color: 0x17171a, transparent: true, opacity: 0.5 })
+      );
+      edges.scale.setScalar(scale);
+      monogram.add(edges);
+    });
 
     // CSS3D layer — the actual skill labels, placed on a sphere around the core
     const cssScene = new THREE.Scene();
@@ -213,9 +252,11 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      core.rotation.y += 0.0015;
-      core.rotation.x += 0.0008;
+      if (monogram) {
+        monogram.rotation.y += 0.0032;
+      }
       accent.rotation.y -= 0.001;
+      accent.rotation.x += 0.0006;
       labelGroup.children.forEach((label) => label.lookAt(camera.position));
       controls.update();
       glRenderer.render(glScene, camera);
