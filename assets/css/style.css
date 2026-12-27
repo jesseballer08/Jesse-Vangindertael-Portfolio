@@ -447,33 +447,35 @@ a {
   border-radius: 999px;
   padding: 8px 16px;
   color: var(--muted);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: tag-rise 0.5s ease forwards;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   cursor: default;
+  animation: tag-rise 0.5s ease both, tag-float 3.6s ease-in-out infinite;
 }
 
-.tag-list li:nth-child(1) { animation-delay: 0.05s; }
-.tag-list li:nth-child(2) { animation-delay: 0.12s; }
-.tag-list li:nth-child(3) { animation-delay: 0.19s; }
-.tag-list li:nth-child(4) { animation-delay: 0.26s; }
-.tag-list li:nth-child(5) { animation-delay: 0.33s; }
-.tag-list li:nth-child(6) { animation-delay: 0.40s; }
-.tag-list li:nth-child(n+7) { animation-delay: 0.47s; }
+/* each tag rises in, then starts its own gentle float right after */
+.tag-list li:nth-child(1) { animation-delay: 0.05s, 0.55s; animation-duration: 0.5s, 3.2s; }
+.tag-list li:nth-child(2) { animation-delay: 0.12s, 0.62s; animation-duration: 0.5s, 3.6s; }
+.tag-list li:nth-child(3) { animation-delay: 0.19s, 0.69s; animation-duration: 0.5s, 3.1s; }
+.tag-list li:nth-child(4) { animation-delay: 0.26s, 0.76s; animation-duration: 0.5s, 3.8s; }
+.tag-list li:nth-child(5) { animation-delay: 0.33s, 0.83s; animation-duration: 0.5s, 3.3s; }
+.tag-list li:nth-child(6) { animation-delay: 0.40s, 0.90s; animation-duration: 0.5s, 3.7s; }
+.tag-list li:nth-child(n+7) { animation-delay: 0.47s, 0.97s; }
 
 .tag-list li:hover {
   background: var(--fg);
   color: var(--bg);
   border-color: var(--fg);
-  transform: translateY(-3px);
+  animation-play-state: running, paused;
 }
 
 @keyframes tag-rise {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tag-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
