@@ -177,11 +177,16 @@
     fillLight.position.set(-220, -120, 140);
     glScene.add(fillLight);
 
+    // Groups so the whole cloud can be scaled uniformly to fit any container size
+    const glRoot = new THREE.Group();
+    glScene.add(glRoot);
+    const cssRoot = new THREE.Group();
+
     const accent = new THREE.Mesh(
       new THREE.IcosahedronGeometry(178, 0),
       new THREE.MeshBasicMaterial({ color: 0x17171a, wireframe: true, transparent: true, opacity: 0.22 })
     );
-    glScene.add(accent);
+    glRoot.add(accent);
 
     let monogram = null;
     const fontLoader = new FontLoader();
@@ -208,7 +213,7 @@
       const material = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.4, metalness: 0.12 });
       monogram = new THREE.Mesh(geometry, material);
       monogram.scale.setScalar(scale);
-      glScene.add(monogram);
+      glRoot.add(monogram);
 
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(geometry, 25),
@@ -228,7 +233,8 @@
 
     const labelRadius = 272;
     const labelGroup = new THREE.Group();
-    cssScene.add(labelGroup);
+    cssRoot.add(labelGroup);
+    cssScene.add(cssRoot);
 
     const sampleCount = skills.length;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -250,6 +256,23 @@
       label.position.copy(position);
       labelGroup.add(label);
     }
+
+    // Scale the whole cloud to fit the container — tall-narrow boxes (mobile) need
+    // a smaller cloud than short-wide ones (desktop) to avoid labels clipping the edges.
+    function fitScale() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      const verticalCap = 0.72 * (h / 480);
+      const horizontalCap = (w / h) * 0.335;
+      return Math.max(0.35, Math.min(verticalCap, horizontalCap));
+    }
+
+    function applyFitScale() {
+      const s = fitScale();
+      glRoot.scale.setScalar(s);
+      cssRoot.scale.setScalar(s);
+    }
+    applyFitScale();
 
     const controls = new OrbitControls(camera, cssRenderer.domElement);
     controls.enableZoom = false;
@@ -280,6 +303,7 @@
       camera.updateProjectionMatrix();
       glRenderer.setSize(container.clientWidth, container.clientHeight);
       cssRenderer.setSize(container.clientWidth, container.clientHeight);
+      applyFitScale();
     });
   }
 </script>
