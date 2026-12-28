@@ -684,7 +684,7 @@ a {
 .workflow-path-line {
   fill: none;
   stroke: var(--fg);
-  stroke-width: 1.5;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -712,8 +712,8 @@ a {
 
 .workflow-step-marker {
   flex: none;
-  width: 84px;
-  height: 84px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   background: var(--fg);
   color: var(--bg);
@@ -722,7 +722,7 @@ a {
   justify-content: center;
   font-family: var(--sans);
   font-weight: 800;
-  font-size: 21px;
+  font-size: 25px;
   letter-spacing: 0.02em;
 }
 

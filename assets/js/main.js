@@ -156,7 +156,11 @@ document.addEventListener('DOMContentLoaded', function () {
         var scrollYNow = window.scrollY || window.pageYOffset;
         var firstMarkerPageY = points[0].y + wrapRect.top + scrollYNow;
         var lastMarkerPageY = points[points.length - 1].y + wrapRect.top + scrollYNow;
-        wfStartTrigger = firstMarkerPageY - vh * 0.82;
+        // Never let the start trigger fall before the current scroll
+        // position — otherwise, if the first marker is already near the
+        // top of a short page, the line would appear partially drawn
+        // immediately on load instead of only once the user scrolls.
+        wfStartTrigger = Math.max(firstMarkerPageY - vh * 0.82, scrollYNow);
         wfEndTrigger = lastMarkerPageY - vh * 0.4;
 
         if (prefersReducedMotion) {
