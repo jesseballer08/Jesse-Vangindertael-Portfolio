@@ -101,10 +101,32 @@ document.addEventListener('DOMContentLoaded', function () {
     var wfMarkers = Array.prototype.slice.call(workflowSection.querySelectorAll('.workflow-step-marker'));
     var wfSteps = Array.prototype.slice.call(workflowSection.querySelectorAll('.workflow-step'));
 
+    var wfDot = workflowSection.querySelector('.workflow-path-dot');
+
     if (wfWrap && wfSvg && wfPath && wfMarkers.length > 1) {
       var wfPathLength = 0;
       var wfStartTrigger = 0;
       var wfEndTrigger = 0;
+      var wfMarkerLengths = [];
+
+      // Binary search for the arc length at which the path reaches a given
+      // y — safe because the path only ever travels downward (straight
+      // through each step's own column, S-curving only within the gaps),
+      // so y increases monotonically with length.
+      function findLengthAtY(targetY) {
+        var lo = 0;
+        var hi = wfPathLength;
+        for (var iter = 0; iter < 30; iter++) {
+          var mid = (lo + hi) / 2;
+          var pt = wfPath.getPointAtLength(mid);
+          if (pt.y < targetY) {
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        return (lo + hi) / 2;
+      }
 
       // Builds a path that runs straight down through each step's own marker
       // column (so it never crosses that step's text), then S-curves across
@@ -147,6 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         wfPath.setAttribute('d', buildStepsPath(points, boxes));
         wfPathLength = wfPath.getTotalLength();
+        wfMarkerLengths = points.map(function (p) { return findLengthAtY(p.y); });
 
         // Tie progress to the first/last marker's own position instead of the
         // whole section's height, so the line finishes drawing once the last
@@ -166,6 +189,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (prefersReducedMotion) {
           wfPath.style.strokeDasharray = 'none';
           wfPath.style.strokeDashoffset = '0';
+          wfSteps.forEach(function (step) { step.classList.add('wf-active'); });
         } else {
           wfPath.style.strokeDasharray = String(wfPathLength);
           updateWfProgress();
@@ -179,6 +203,27 @@ document.addEventListener('DOMContentLoaded', function () {
         var progress = range > 0 ? (scrollYNow - wfStartTrigger) / range : 1;
         progress = Math.max(0, Math.min(1, progress));
         wfPath.style.strokeDashoffset = String(wfPathLength * (1 - progress));
+
+        var headLength = wfPathLength * progress;
+
+        if (wfDot) {
+          if (progress <= 0 || progress >= 1) {
+            wfDot.style.opacity = '0';
+          } else {
+            var pt = wfPath.getPointAtLength(headLength);
+            wfDot.setAttribute('cx', pt.x);
+            wfDot.setAttribute('cy', pt.y);
+            wfDot.style.opacity = '1';
+          }
+        }
+
+        if (progress > 0) {
+          for (var i = 0; i < wfSteps.length; i++) {
+            if (headLength >= wfMarkerLengths[i] - 1) {
+              wfSteps[i].classList.add('wf-active');
+            }
+          }
+        }
       }
 
       var wfResizeTimer = null;

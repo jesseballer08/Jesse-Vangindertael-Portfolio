@@ -696,6 +696,13 @@ a {
   stroke-linejoin: round;
 }
 
+.workflow-path-dot {
+  fill: var(--fg);
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35));
+  transition: opacity 0.2s ease-out;
+}
+
 .workflow-steps {
   position: relative;
   z-index: 1;
@@ -718,6 +725,7 @@ a {
 }
 
 .workflow-step-marker {
+  position: relative;
   flex: none;
   width: 104px;
   height: 104px;
@@ -731,6 +739,48 @@ a {
   font-weight: 800;
   font-size: 25px;
   letter-spacing: 0.02em;
+}
+
+/* Thin ring overlay that draws itself once the connecting line
+   reaches this step, plus a one-shot pop on the marker itself. */
+.workflow-step-ring {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.workflow-step-ring circle {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
+  transition: stroke-dashoffset 0.6s ease-out;
+}
+
+@keyframes wfMarkerPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.workflow-step.wf-active .workflow-step-marker {
+  animation: wfMarkerPop 0.5s ease-out;
+}
+
+.workflow-step.wf-active .workflow-step-ring circle {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-step.wf-active .workflow-step-marker { animation: none; }
+  .workflow-step-ring circle { transition: none; }
+  .workflow-path-dot { display: none; }
 }
 
 /* Markers shrink step by step as the timeline goes on, but gently */
