@@ -90,4 +90,104 @@ document.addEventListener('DOMContentLoaded', function () {
       photoImg.style.transform = '';
     });
   }
+
+  // Workflow page: a hand-drawn-feeling line connecting the step markers,
+  // which "draws" itself as you scroll through the section
+  var workflowSection = document.querySelector('.workflow-path-section');
+  if (workflowSection) {
+    var wfWrap = workflowSection.querySelector('.workflow-path-wrap');
+    var wfSvg = workflowSection.querySelector('.workflow-path-svg');
+    var wfPath = workflowSection.querySelector('.workflow-path-line');
+    var wfMarkers = Array.prototype.slice.call(workflowSection.querySelectorAll('.workflow-step-marker'));
+    var wfSteps = Array.prototype.slice.call(workflowSection.querySelectorAll('.workflow-step'));
+
+    if (wfWrap && wfSvg && wfPath && wfMarkers.length > 1) {
+      var wfPathLength = 0;
+
+      // Builds a path that runs straight down through each step's own marker
+      // column (so it never crosses that step's text), then S-curves across
+      // to the next marker only within the empty gap between steps.
+      function buildStepsPath(points, boxes) {
+        var d = 'M ' + points[0].x + ' ' + points[0].y + ' ';
+        for (var i = 0; i < points.length - 1; i++) {
+          var a = points[i];
+          var b = points[i + 1];
+          var gapStart = boxes[i].bottom;
+          var gapEnd = boxes[i + 1].top;
+          var midY = (gapStart + gapEnd) / 2;
+          d += 'L ' + a.x + ' ' + gapStart + ' ';
+          d += 'C ' + a.x + ' ' + midY + ', ' + b.x + ' ' + midY + ', ' + b.x + ' ' + gapEnd + ' ';
+          d += 'L ' + b.x + ' ' + b.y + ' ';
+        }
+        return d;
+      }
+
+      function rebuildWfPath() {
+        var wrapRect = wfWrap.getBoundingClientRect();
+        wfSvg.setAttribute('width', wrapRect.width);
+        wfSvg.setAttribute('height', wrapRect.height);
+        wfSvg.setAttribute('viewBox', '0 0 ' + wrapRect.width + ' ' + wrapRect.height);
+
+        var points = wfMarkers.map(function (marker) {
+          var r = marker.getBoundingClientRect();
+          return {
+            x: r.left + r.width / 2 - wrapRect.left,
+            y: r.top + r.height / 2 - wrapRect.top
+          };
+        });
+        var boxes = wfSteps.map(function (step) {
+          var r = step.getBoundingClientRect();
+          return {
+            top: r.top - wrapRect.top,
+            bottom: r.bottom - wrapRect.top
+          };
+        });
+
+        wfPath.setAttribute('d', buildStepsPath(points, boxes));
+        wfPathLength = wfPath.getTotalLength();
+
+        if (prefersReducedMotion) {
+          wfPath.style.strokeDasharray = 'none';
+          wfPath.style.strokeDashoffset = '0';
+        } else {
+          wfPath.style.strokeDasharray = String(wfPathLength);
+          updateWfProgress();
+        }
+      }
+
+      function updateWfProgress() {
+        if (!wfPathLength || prefersReducedMotion) return;
+        var rect = wfWrap.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var total = rect.height + vh;
+        var traveled = vh - rect.top;
+        var progress = total > 0 ? traveled / total : 0;
+        progress = Math.max(0, Math.min(1, progress));
+        wfPath.style.strokeDashoffset = String(wfPathLength * (1 - progress));
+      }
+
+      var wfResizeTimer = null;
+      function scheduleWfRebuild() {
+        clearTimeout(wfResizeTimer);
+        wfResizeTimer = setTimeout(rebuildWfPath, 150);
+      }
+
+      rebuildWfPath();
+      window.addEventListener('load', rebuildWfPath);
+      window.addEventListener('resize', scheduleWfRebuild);
+
+      if (!prefersReducedMotion) {
+        var wfTicking = false;
+        window.addEventListener('scroll', function () {
+          if (!wfTicking) {
+            requestAnimationFrame(function () {
+              updateWfProgress();
+              wfTicking = false;
+            });
+            wfTicking = true;
+          }
+        }, { passive: true });
+      }
+    }
+  }
 });
