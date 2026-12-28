@@ -262,7 +262,7 @@
     function fitScale() {
       const w = container.clientWidth;
       const h = container.clientHeight;
-      const verticalCap = 0.72 * (h / 480);
+      const verticalCap = 0.78;
       const horizontalCap = (w / h) * 0.335;
       return Math.max(0.35, Math.min(verticalCap, horizontalCap));
     }
