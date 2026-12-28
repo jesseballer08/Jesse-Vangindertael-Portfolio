@@ -17,4 +17,73 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // Scramble-in text effect, used for headings/eyebrows marked [data-scramble]
+  var scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function scrambleReveal(el) {
+    var finalText = el.textContent;
+    var queue = finalText.split('').map(function (ch, i) {
+      return { to: ch, end: 6 + i * 1.1 + Math.random() * 6 };
+    });
+    var frame = 0;
+    function update() {
+      var output = '';
+      var done = 0;
+      queue.forEach(function (q) {
+        if (frame >= q.end) {
+          done++;
+          output += q.to;
+        } else {
+          output += q.to === ' ' ? ' ' : scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+        }
+      });
+      el.textContent = output;
+      frame++;
+      if (done < queue.length) {
+        requestAnimationFrame(update);
+      }
+    }
+    update();
+  }
+
+  // Scroll-triggered entrance: fade/slide for [.reveal], scramble for [data-scramble]
+  var revealEls = document.querySelectorAll('.reveal');
+  var scrambleEls = document.querySelectorAll('[data-scramble]');
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    var revealObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('is-visible');
+        if (el.hasAttribute('data-scramble')) {
+          scrambleReveal(el);
+        }
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+    scrambleEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  // Subtle cursor-follow tilt on the about-page portrait
+  var photo = document.querySelector('.about-photo');
+  var photoImg = photo && photo.querySelector('img');
+  if (photo && photoImg && !prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    photo.addEventListener('mousemove', function (e) {
+      var rect = photo.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      var maxTilt = 7;
+      photoImg.style.transform =
+        'rotateY(' + (x * maxTilt).toFixed(2) + 'deg) rotateX(' + (-y * maxTilt).toFixed(2) + 'deg) scale3d(1.02, 1.02, 1.02)';
+    });
+    photo.addEventListener('mouseleave', function () {
+      photoImg.style.transform = '';
+    });
+  }
 });

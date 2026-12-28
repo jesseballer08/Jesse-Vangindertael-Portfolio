@@ -384,11 +384,38 @@ a {
   align-items: start;
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-copy p.reveal:nth-of-type(1) { transition-delay: 0.05s; }
+.about-copy p.reveal:nth-of-type(2) { transition-delay: 0.16s; }
+.about-copy p.reveal:nth-of-type(3) { transition-delay: 0.27s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .about-photo img {
+    transition: none;
+  }
+}
+
 .about-photo {
   aspect-ratio: 3 / 4;
   border-radius: 4px;
   background: linear-gradient(160deg, #e7e3da 0%, #cdc7b8 100%);
   position: relative;
+  perspective: 900px;
 }
 
 .about-photo::after {
@@ -415,6 +442,8 @@ a {
   object-fit: cover;
   border-radius: 4px;
   display: block;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
 
 .about-copy h1 {
