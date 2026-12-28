@@ -643,6 +643,13 @@ a {
   max-width: 18ch;
 }
 
+.page-hero h1.workflow-hero-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
 .page-intro {
   color: var(--muted);
   font-size: 17px;
