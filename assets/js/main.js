@@ -22,8 +22,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function scrambleReveal(el) {
     var finalText = el.textContent;
+    var length = finalText.length;
+    var totalFrames = 100; // fixed duration so short and long strings settle at the same speed
     var queue = finalText.split('').map(function (ch, i) {
-      return { to: ch, end: 14 + i * 2.2 + Math.random() * 14 };
+      var progress = length > 1 ? i / (length - 1) : 0;
+      var end = totalFrames * 0.3 + progress * totalFrames * 0.5 + Math.random() * (totalFrames * 0.2);
+      return { to: ch, end: end };
     });
     var frame = 0;
     function update() {
