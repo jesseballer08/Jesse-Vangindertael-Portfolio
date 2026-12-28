@@ -694,7 +694,7 @@ a {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 130px;
+  gap: 92px;
 }
 
 .workflow-step {
@@ -712,8 +712,8 @@ a {
 
 .workflow-step-marker {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   background: var(--fg);
   color: var(--bg);
@@ -722,7 +722,7 @@ a {
   justify-content: center;
   font-family: var(--sans);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 21px;
   letter-spacing: 0.02em;
 }
 
@@ -748,7 +748,7 @@ a {
 }
 
 @media (max-width: 860px) {
-  .workflow-steps { gap: 64px; }
+  .workflow-steps { gap: 48px; }
   .workflow-step,
   .workflow-step:nth-child(even) {
     flex-direction: row;

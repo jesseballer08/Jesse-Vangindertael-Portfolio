@@ -103,6 +103,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (wfWrap && wfSvg && wfPath && wfMarkers.length > 1) {
       var wfPathLength = 0;
+      var wfStartTrigger = 0;
+      var wfEndTrigger = 0;
 
       // Builds a path that runs straight down through each step's own marker
       // column (so it never crosses that step's text), then S-curves across
@@ -146,6 +148,17 @@ document.addEventListener('DOMContentLoaded', function () {
         wfPath.setAttribute('d', buildStepsPath(points, boxes));
         wfPathLength = wfPath.getTotalLength();
 
+        // Tie progress to the first/last marker's own position instead of the
+        // whole section's height, so the line finishes drawing once the last
+        // step scrolls into a normal reading position — not only once the
+        // entire section has scrolled out of view.
+        var vh = window.innerHeight;
+        var scrollYNow = window.scrollY || window.pageYOffset;
+        var firstMarkerPageY = points[0].y + wrapRect.top + scrollYNow;
+        var lastMarkerPageY = points[points.length - 1].y + wrapRect.top + scrollYNow;
+        wfStartTrigger = firstMarkerPageY - vh * 0.82;
+        wfEndTrigger = lastMarkerPageY - vh * 0.4;
+
         if (prefersReducedMotion) {
           wfPath.style.strokeDasharray = 'none';
           wfPath.style.strokeDashoffset = '0';
@@ -157,11 +170,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       function updateWfProgress() {
         if (!wfPathLength || prefersReducedMotion) return;
-        var rect = wfWrap.getBoundingClientRect();
-        var vh = window.innerHeight;
-        var total = rect.height + vh;
-        var traveled = vh - rect.top;
-        var progress = total > 0 ? traveled / total : 0;
+        var scrollYNow = window.scrollY || window.pageYOffset;
+        var range = wfEndTrigger - wfStartTrigger;
+        var progress = range > 0 ? (scrollYNow - wfStartTrigger) / range : 1;
         progress = Math.max(0, Math.min(1, progress));
         wfPath.style.strokeDashoffset = String(wfPathLength * (1 - progress));
       }
