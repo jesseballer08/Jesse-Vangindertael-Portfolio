@@ -408,9 +408,38 @@ a {
   transform: translateY(0) scale(1);
 }
 
+.about-photo-tip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  background: rgba(23, 23, 26, 0.74);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 7px 13px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.about-photo-tip.reveal {
+  transform: none;
+  transition: opacity 0.9s ease;
+  transition-delay: 1.3s;
+}
+
+@media (hover: none) {
+  .about-photo-tip {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .about-photo.reveal {
+  .about-photo.reveal,
+  .about-photo-tip.reveal {
     opacity: 1;
     transform: none;
     transition: none;
