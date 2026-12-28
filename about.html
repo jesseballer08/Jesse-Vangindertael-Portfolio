@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=41">
+<link rel="stylesheet" href="assets/css/style.css?v=42">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 </head>
 <body>
@@ -144,7 +144,15 @@
   const container = document.getElementById("about-three");
 
   if (container && window.WebGLRenderingContext) {
-    const skills = ["Figma", "HTML / CSS / JavaScript", "Webflow", "Vue.js", "Three.js", "UX Design"];
+    // weight = how central this skill is to daily work right now (1 = biggest bubble)
+    const skills = [
+      { text: "Figma", weight: 1.2 },
+      { text: "HTML / CSS / JavaScript", weight: 1.2 },
+      { text: "Webflow", weight: 1 },
+      { text: "UX Design", weight: 1 },
+      { text: "Vue.js", weight: 0.8 },
+      { text: "Three.js", weight: 0.8 },
+    ];
 
     const width = container.clientWidth;
     const height = container.clientHeight;
@@ -170,7 +178,7 @@
     glScene.add(fillLight);
 
     const accent = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(145, 0),
+      new THREE.IcosahedronGeometry(178, 0),
       new THREE.MeshBasicMaterial({ color: 0xc1502e, wireframe: true, transparent: true, opacity: 0.3 })
     );
     glScene.add(accent);
@@ -195,7 +203,7 @@
       geometry.translate(-center.x, -center.y, -center.z);
 
       const width3d = box.max.x - box.min.x;
-      const scale = 190 / width3d;
+      const scale = 230 / width3d;
 
       const material = new THREE.MeshStandardMaterial({ color: 0xc1502e, roughness: 0.4, metalness: 0.12 });
       monogram = new THREE.Mesh(geometry, material);
@@ -218,7 +226,7 @@
     cssRenderer.domElement.style.inset = "0";
     container.appendChild(cssRenderer.domElement);
 
-    const labelRadius = 230;
+    const labelRadius = 272;
     const labelGroup = new THREE.Group();
     cssScene.add(labelGroup);
 
@@ -226,7 +234,7 @@
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < sampleCount; i++) {
-      const text = skills[i % skills.length];
+      const { text, weight } = skills[i % skills.length];
       const y = (i * (2 / sampleCount)) - 1 + (1 / sampleCount);
       const r = Math.sqrt(Math.max(0, 1 - y * y));
       const phi = i * goldenAngle;
@@ -235,6 +243,8 @@
       const el = document.createElement("div");
       el.className = "tag3d-label";
       el.textContent = text;
+      el.style.fontSize = `${Math.round(13 * weight)}px`;
+      el.style.padding = `${Math.round(7 * weight)}px ${Math.round(15 * weight)}px`;
 
       const label = new CSS3DObject(el);
       label.position.copy(position);

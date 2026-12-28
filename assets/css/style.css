@@ -465,7 +465,7 @@ a {
 .about-3d-canvas {
   position: relative;
   width: 100%;
-  height: 420px;
+  height: 480px;
   margin: 20px 0 16px;
   border-radius: 10px;
   background: var(--bg-alt);
@@ -505,7 +505,7 @@ a {
 }
 
 @media (max-width: 860px) {
-  .about-3d-canvas { height: 280px; }
+  .about-3d-canvas { height: 340px; }
 }
 
 /* ---------- Contact page ---------- */
