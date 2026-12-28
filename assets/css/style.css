@@ -457,8 +457,8 @@ a {
 }
 
 .about-copy h1 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 700;
   font-size: clamp(32px, 4vw, 46px);
   margin: 0 0 24px;
 }
