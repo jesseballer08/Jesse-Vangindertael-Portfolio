@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function scrambleReveal(el) {
     var finalText = el.textContent;
     var queue = finalText.split('').map(function (ch, i) {
-      return { to: ch, end: 6 + i * 1.1 + Math.random() * 6 };
+      return { to: ch, end: 14 + i * 2.2 + Math.random() * 14 };
     });
     var frame = 0;
     function update() {
