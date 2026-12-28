@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=43">
+<link rel="stylesheet" href="assets/css/style.css?v=44">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 </head>
 <body>
@@ -173,13 +173,13 @@
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
     keyLight.position.set(180, 220, 260);
     glScene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xc1502e, 0.35);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
     fillLight.position.set(-220, -120, 140);
     glScene.add(fillLight);
 
     const accent = new THREE.Mesh(
       new THREE.IcosahedronGeometry(178, 0),
-      new THREE.MeshBasicMaterial({ color: 0xc1502e, wireframe: true, transparent: true, opacity: 0.3 })
+      new THREE.MeshBasicMaterial({ color: 0x17171a, wireframe: true, transparent: true, opacity: 0.22 })
     );
     glScene.add(accent);
 
@@ -205,14 +205,14 @@
       const width3d = box.max.x - box.min.x;
       const scale = 230 / width3d;
 
-      const material = new THREE.MeshStandardMaterial({ color: 0xc1502e, roughness: 0.4, metalness: 0.12 });
+      const material = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.4, metalness: 0.12 });
       monogram = new THREE.Mesh(geometry, material);
       monogram.scale.setScalar(scale);
       glScene.add(monogram);
 
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(geometry, 25),
-        new THREE.LineBasicMaterial({ color: 0x17171a, transparent: true, opacity: 0.5 })
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })
       );
       edges.scale.setScalar(scale);
       monogram.add(edges);
