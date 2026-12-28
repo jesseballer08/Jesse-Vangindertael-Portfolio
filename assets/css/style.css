@@ -726,6 +726,13 @@ a {
   letter-spacing: 0.02em;
 }
 
+/* Markers shrink step by step as the timeline goes on */
+.workflow-step:nth-child(2) .workflow-step-marker { width: 94px; height: 94px; font-size: 23px; }
+.workflow-step:nth-child(3) .workflow-step-marker { width: 84px; height: 84px; font-size: 21px; }
+.workflow-step:nth-child(4) .workflow-step-marker { width: 74px; height: 74px; font-size: 19px; }
+.workflow-step:nth-child(5) .workflow-step-marker { width: 64px; height: 64px; font-size: 17px; }
+.workflow-step:nth-child(6) .workflow-step-marker { width: 54px; height: 54px; font-size: 15px; }
+
 .workflow-step-copy h3 {
   font-family: var(--sans);
   font-weight: 800;
