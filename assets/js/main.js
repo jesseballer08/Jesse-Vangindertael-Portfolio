@@ -316,9 +316,13 @@ document.addEventListener('DOMContentLoaded', function () {
           var closeness = Math.max(0, 1 - Math.abs(angle) / 90);
           var scale = 1 + closeness * 0.55;
           var visible = Math.max(0, 1 - Math.max(0, Math.abs(angle) - 70) / 45);
+          // Side cards lean toward their own side, roughly following the
+          // circle they sit on (like spokes), while the focused card
+          // (angle 0) stays upright.
+          var tilt = angle * 0.3;
 
           card.style.transform =
-            'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
+            'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px) scale(' + scale + ') rotate(' + tilt + 'deg)';
           card.style.zIndex = String(Math.round(closeness * 100) + 1);
           card.style.opacity = String(visible);
           card.style.pointerEvents = visible > 0.05 ? 'auto' : 'none';
