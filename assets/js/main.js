@@ -74,11 +74,59 @@ document.addEventListener('DOMContentLoaded', function () {
     typeNext();
   }
 
+  // Letter-by-letter "build" effect for the Workflow title: each letter
+  // lands in sequence, then a thin bar draws underneath once the last
+  // one lands — a small nod to the step-by-step process line further
+  // down the same page.
+  function buildReveal(el) {
+    var text = el.textContent;
+    el.textContent = '';
+    var letterCount = 0;
+    text.split('').forEach(function (ch) {
+      var span = document.createElement('span');
+      span.className = 'wf-letter';
+      span.style.transitionDelay = (letterCount * 0.045) + 's';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      el.appendChild(span);
+      letterCount++;
+    });
+    var bar = document.createElement('span');
+    bar.className = 'wf-title-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    el.appendChild(bar);
+    void el.offsetWidth; // force reflow so the transition actually runs
+    el.classList.add('is-built');
+    setTimeout(function () {
+      bar.classList.add('is-drawn');
+    }, letterCount * 45 + 500);
+  }
+
+  // Word-by-word "converge" effect for the Contact title: words slide in
+  // alternately from left and right and meet in place — read as parts
+  // coming together, fitting "let's work together".
+  function convergeReveal(el) {
+    var words = el.textContent.split(' ');
+    el.textContent = '';
+    words.forEach(function (word, i) {
+      if (i > 0) el.appendChild(document.createTextNode(' '));
+      var span = document.createElement('span');
+      span.className = 'converge-word ' + (i % 2 === 0 ? 'from-left' : 'from-right');
+      span.style.transitionDelay = (i * 0.16) + 's';
+      span.textContent = word;
+      el.appendChild(span);
+    });
+    void el.offsetWidth;
+    el.classList.add('is-converged');
+  }
+
   // Scroll-triggered entrance: fade/slide for [.reveal], scramble for
-  // [data-scramble], typewriter for [data-typewriter]
+  // [data-scramble], typewriter for [data-typewriter], letter-build for
+  // [data-build], word-converge for [data-converge]
   var revealEls = document.querySelectorAll('.reveal');
   var scrambleEls = document.querySelectorAll('[data-scramble]');
   var typewriterEls = document.querySelectorAll('[data-typewriter]');
+  var buildEls = document.querySelectorAll('[data-build]');
+  var convergeEls = document.querySelectorAll('[data-converge]');
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
@@ -93,6 +141,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (el.hasAttribute('data-typewriter')) {
           typewriterReveal(el);
         }
+        if (el.hasAttribute('data-build')) {
+          buildReveal(el);
+        }
+        if (el.hasAttribute('data-converge')) {
+          convergeReveal(el);
+        }
         obs.unobserve(el);
       });
     }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
@@ -100,6 +154,8 @@ document.addEventListener('DOMContentLoaded', function () {
     revealEls.forEach(function (el) { revealObserver.observe(el); });
     scrambleEls.forEach(function (el) { revealObserver.observe(el); });
     typewriterEls.forEach(function (el) { revealObserver.observe(el); });
+    buildEls.forEach(function (el) { revealObserver.observe(el); });
+    convergeEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }

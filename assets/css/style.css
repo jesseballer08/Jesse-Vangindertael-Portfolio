@@ -701,6 +701,57 @@ a {
   letter-spacing: -0.01em;
 }
 
+/* Workflow title: letters build in one by one, then a thin bar draws
+   underneath — a small echo of the step-by-step process line below. */
+.wf-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.workflow-hero-title.is-built .wf-letter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wf-title-bar {
+  display: block;
+  height: 3px;
+  width: 100%;
+  margin-top: 14px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wf-title-bar.is-drawn {
+  transform: scaleX(1);
+}
+
+/* Contact title: words slide in alternately from left/right and meet in
+   place, reading as "parts coming together". */
+.contact-hero h1 .converge-word {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-hero h1 .converge-word.from-left { transform: translateX(-36px); }
+.contact-hero h1 .converge-word.from-right { transform: translateX(36px); }
+
+.contact-hero h1.is-converged .converge-word {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-letter { opacity: 1; transform: none; transition: none; }
+  .wf-title-bar { transform: scaleX(1); transition: none; }
+  .contact-hero h1 .converge-word { opacity: 1; transform: none; transition: none; }
+}
+
 /* ---------- Soft skills: glitch title + drag-to-spin card wheel ---------- */
 
 .skills-hero {
