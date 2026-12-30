@@ -1831,13 +1831,15 @@ a {
     background: var(--bg);
     flex-direction: column;
     gap: 0;
-    border-bottom: 1px solid var(--line);
-    max-height: 0;
+    height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
+    transition: height 0.3s ease;
   }
 
-  .nav-links.open { max-height: 600px; }
+  .nav-links.open {
+    height: calc(100vh - 121px);
+    border-bottom: 1px solid var(--line);
+  }
 
   .nav-links li { border-top: 1px solid var(--line); }
   .nav-links li:first-child { border-top: none; }
