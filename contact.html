@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=70">
+<link rel="stylesheet" href="assets/css/style.css?v=71">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 </head>
 <body>
@@ -44,14 +44,56 @@
         <h4>Location</h4>
         <p>City, Belgium</p>
       </div>
-      <div class="contact-direct reveal">
-        <a class="contact-email-big" href="mailto:jouwnaam@voorbeeld.com">jouwnaam@<wbr>voorbeeld.com</a>
-        <div class="contact-social-row">
-          <a href="#">LinkedIn</a>
-          <a href="#">Instagram</a>
-          <a href="#">GitHub</a>
+
+      <form class="contact-form reveal" aria-label="Contact form (demo — not yet connected to email)">
+        <div class="form-row">
+          <label>
+            <span>First name</span>
+            <input type="text" name="first-name" placeholder="Jane" autocomplete="off">
+          </label>
+          <label>
+            <span>Last name</span>
+            <input type="text" name="last-name" placeholder="Doe" autocomplete="off">
+          </label>
         </div>
-      </div>
+
+        <label>
+          <span>Service</span>
+          <select name="service">
+            <option value="">Select a service</option>
+            <option value="ux-ui">UX / UI design</option>
+            <option value="front-end">Front-end build</option>
+            <option value="webflow">Webflow site</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@email.com" autocomplete="off">
+        </label>
+
+        <label class="form-checkbox">
+          <input type="checkbox" name="updates">
+          <span>Keep me posted on new projects</span>
+        </label>
+
+        <label>
+          <span>Project description</span>
+          <textarea name="message" rows="3" placeholder="Tell me a bit about what you need"></textarea>
+        </label>
+
+        <button type="submit" class="contact-submit">Submit <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </section>
+
+  <section class="container contact-direct-section">
+    <a class="contact-email-big reveal" href="mailto:jouwnaam@voorbeeld.com">jouwnaam@<wbr>voorbeeld.com</a>
+    <div class="contact-social-row reveal">
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">GitHub</a>
     </div>
   </section>
 

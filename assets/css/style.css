@@ -467,7 +467,7 @@ a {
 .project-grid .project-card.reveal:nth-child(4) { transition-delay: 0.38s; }
 
 .contact-details-grid .contact-meta.reveal { transition-delay: 0.05s; }
-.contact-details-grid .contact-direct.reveal { transition-delay: 0.18s; }
+.contact-details-grid .contact-form.reveal { transition-delay: 0.18s; }
 
 .process-grid .process-step.reveal:nth-child(1) { transition-delay: 0.05s; }
 .process-grid .process-step.reveal:nth-child(2) { transition-delay: 0.14s; }
@@ -672,6 +672,131 @@ a {
 .contact-meta p {
   font-size: 16px;
   margin: 0;
+}
+
+/* Contact form — visual only, not wired up to a backend yet. Mirrors
+   the reference layout's field set (name / service / email / opt-in /
+   message) but styled with the site's own underline-input language
+   (same pattern as .subscribe-form) instead of boxed inputs. */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.form-row {
+  display: flex;
+  gap: 24px;
+}
+
+.form-row label {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 15px;
+}
+
+.contact-form label > span {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  resize: none;
+}
+
+.contact-form select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 4px) center, calc(100% - 9px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-bottom-color: var(--fg);
+}
+
+.form-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.form-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--fg);
+}
+
+.contact-form label.form-checkbox > span {
+  display: inline;
+  font-size: 15px;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--fg);
+}
+
+.contact-submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--fg);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.contact-submit:hover {
+  background: var(--accent);
+}
+
+.contact-direct-section {
+  padding-top: 60px;
+  padding-bottom: 100px;
+  border-top: 1px solid var(--line);
 }
 
 .contact-email-big {

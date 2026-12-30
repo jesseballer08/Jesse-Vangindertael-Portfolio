@@ -1,5 +1,15 @@
 // Mobile nav toggle
 document.addEventListener('DOMContentLoaded', function () {
+  // Contact page form is a visual demo only — no backend to send it to
+  // yet, so just stop the default page-reloading GET submit instead of
+  // pretending it went anywhere.
+  var contactForm = document.querySelector('.contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+    });
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
 
