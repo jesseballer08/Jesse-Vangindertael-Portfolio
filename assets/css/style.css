@@ -1714,7 +1714,7 @@ a {
   white-space: nowrap;
 }
 
-.highlight-list a:hover .highlight-link { color: var(--accent); }
+.highlight-list a:hover .highlight-link { font-weight: 900; }
 
 .subscribe-text {
   font-size: 20px;
