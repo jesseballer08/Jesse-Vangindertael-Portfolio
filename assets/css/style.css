@@ -817,7 +817,7 @@ a {
 
 .skills-wheel-hint {
   position: absolute;
-  bottom: 50px;
+  bottom: 27px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--sans);
