@@ -1801,7 +1801,7 @@ a {
 }
 
 .footer-columns a:hover {
-  color: var(--accent);
+  font-weight: 900;
 }
 
 .footer-row {
