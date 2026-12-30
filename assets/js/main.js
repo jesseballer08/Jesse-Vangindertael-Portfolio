@@ -322,7 +322,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
           card.style.transform =
             'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px) scale(' + scale + ') rotate(' + tilt + 'deg)';
-          card.style.zIndex = String(Math.round(closeness * 100) + 1);
+          // Capped well below the sticky nav's z-index (50) so the
+          // focused card never ends up stacking above the nav bar while
+          // scrolling.
+          card.style.zIndex = String(Math.round(closeness * 30) + 1);
           card.style.opacity = String(visible);
           card.style.pointerEvents = visible > 0.05 ? 'auto' : 'none';
 
