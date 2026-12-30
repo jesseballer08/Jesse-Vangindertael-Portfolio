@@ -680,7 +680,7 @@ a {
 @media (min-width: 861px) {
   .skills-hero-title {
     /* Deliberately nudged left of true center per feedback. */
-    transform: translateX(-70px);
+    transform: translateX(-80px);
   }
 }
 
