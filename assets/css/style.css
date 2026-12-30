@@ -698,7 +698,7 @@ a {
 }
 
 .skills-hero-title .glitch-layer-1 {
-  animation: skillsGlitchFront 3.4s ease-in-out infinite;
+  animation: skillsGlitchFront 7s ease-in-out infinite;
 }
 
 .skills-hero-title .glitch-layer-2 {
@@ -709,7 +709,7 @@ a {
   color: transparent;
   -webkit-text-stroke: 1px var(--fg);
   opacity: 0.5;
-  animation: skillsGlitch 3.4s ease-in-out infinite;
+  animation: skillsGlitch 7s ease-in-out infinite;
 }
 
 /* Two short glitch "bursts" per cycle rather than one smooth drift —
