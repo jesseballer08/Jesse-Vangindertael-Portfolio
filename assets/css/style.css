@@ -776,6 +776,13 @@ a {
   display: inline-block;
   margin: 0 auto;
   max-width: none;
+}
+
+/* ".page-hero h1" (one class + one element) is more specific than a
+   bare ".skills-hero-title" class selector, so the big title size has
+   to be set on a selector of at least matching specificity, or the
+   generic 36-64px heading size silently wins instead. */
+.page-hero h1.skills-hero-title {
   font-size: clamp(56px, 11vw, 160px);
 }
 
