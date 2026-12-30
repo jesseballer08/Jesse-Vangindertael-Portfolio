@@ -600,7 +600,7 @@ a {
   font-family: var(--serif);
   font-size: clamp(24px, 3vw, 34px);
   border-bottom: 1px solid var(--fg);
-  padding-bottom: 6px;
+  padding-bottom: 50px;
 }
 
 .contact-grid {
@@ -817,7 +817,7 @@ a {
 
 .skills-wheel-hint {
   position: absolute;
-  bottom: 6px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--sans);
