@@ -284,13 +284,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return a;
       }
 
-      function wheelDrawTrack(hubX, hubY) {
+      function wheelDrawTrack(hubX, hubY, radius) {
         if (!wheelTrackPath) return;
-        // Drawn at a small radius near the hub (just below the side cards)
-        // as a light decorative cue, rather than along the cards' own
-        // radius — the cards overlap enough at that radius to hide it
-        // completely. Bulges upward, into the card area, toward the hub.
-        var trackR = 46;
+        // Drawn close to the cards' own radius now (rather than a small
+        // arc tucked near the hub) so it reads as the circle the cards
+        // are travelling along, not a separate decoration.
+        var trackR = radius * 1.15;
         var d = 'M ' + (hubX - trackR) + ' ' + hubY +
           ' A ' + trackR + ' ' + trackR + ' 0 0 1 ' + (hubX + trackR) + ' ' + hubY;
         wheelTrackPath.setAttribute('d', d);
@@ -306,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // top rather than top to bottom.
         var hubY = Math.min(460, skillsWheel.clientHeight - 160);
 
-        wheelDrawTrack(hubX, hubY);
+        wheelDrawTrack(hubX, hubY, wheelRadius);
 
         wheelCards.forEach(function (card, i) {
           var angle = wheelNormalizeAngle(wheelBaseAngles[i] + wheelRotation);
