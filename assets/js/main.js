@@ -250,4 +250,181 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   }
+
+  // Soft skills page: drag-to-spin card wheel. A half-circle "dial" — the
+  // card closest to the bottom/front position is the biggest; dragging
+  // left/right rotates the whole wheel, with momentum and a snap to the
+  // nearest card on release.
+  var skillsWheel = document.getElementById('skillsWheel');
+  var skillsIsNarrow = window.matchMedia('(max-width: 860px)').matches;
+
+  if (skillsWheel && !prefersReducedMotion && !skillsIsNarrow) {
+    var wheelCards = Array.prototype.slice.call(skillsWheel.querySelectorAll('.skill-card'));
+    var wheelTrackPath = skillsWheel.querySelector('.skills-wheel-arc');
+    var wheelCount = wheelCards.length;
+
+    if (wheelCount > 1) {
+      var wheelAngleStep = 360 / wheelCount;
+      var wheelBaseAngles = wheelCards.map(function (_, i) { return i * wheelAngleStep; });
+      var wheelRadius = 240;
+      var wheelDragSensitivity = 0.25; // degrees per pixel dragged
+      var wheelRotation = 0;
+      var wheelDragging = false;
+      var wheelDragStartX = 0;
+      var wheelDragStartRotation = 0;
+      var wheelLastX = 0;
+      var wheelLastT = 0;
+      var wheelVelocity = 0; // degrees per ms
+      var wheelRaf = null;
+
+      function wheelNormalizeAngle(a) {
+        a = a % 360;
+        if (a > 180) a -= 360;
+        if (a < -180) a += 360;
+        return a;
+      }
+
+      function wheelDrawTrack(hubX, hubY) {
+        if (!wheelTrackPath) return;
+        // Drawn at a small radius near the hub (well above the cards) as a
+        // light decorative cue, rather than along the cards' own radius —
+        // the cards overlap enough at that radius to hide it completely.
+        var trackR = 46;
+        var d = 'M ' + (hubX - trackR) + ' ' + hubY +
+          ' A ' + trackR + ' ' + trackR + ' 0 0 0 ' + (hubX + trackR) + ' ' + hubY;
+        wheelTrackPath.setAttribute('d', d);
+      }
+
+      function wheelLayout() {
+        var w = skillsWheel.clientWidth;
+        wheelRadius = Math.min(240, Math.max(140, w * 0.34));
+        var hubX = w / 2;
+        var hubY = 0;
+
+        wheelDrawTrack(hubX, hubY);
+
+        wheelCards.forEach(function (card, i) {
+          var angle = wheelNormalizeAngle(wheelBaseAngles[i] + wheelRotation);
+          var rad = (angle * Math.PI) / 180;
+          var x = hubX + wheelRadius * Math.sin(rad);
+          var y = hubY + wheelRadius * Math.cos(rad);
+          var closeness = Math.max(0, 1 - Math.abs(angle) / 90);
+          var scale = 1 + closeness * 0.55;
+          var visible = Math.max(0, 1 - Math.max(0, Math.abs(angle) - 70) / 45);
+
+          card.style.transform =
+            'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
+          card.style.zIndex = String(Math.round(closeness * 100) + 1);
+          card.style.opacity = String(visible);
+          card.style.pointerEvents = visible > 0.05 ? 'auto' : 'none';
+
+          if (closeness > 0.6) {
+            card.style.background = 'var(--fg)';
+            card.style.color = 'var(--bg)';
+          } else {
+            card.style.background = '';
+            card.style.color = '';
+          }
+        });
+      }
+
+      function wheelSetRotation(v) {
+        wheelRotation = v;
+        wheelLayout();
+      }
+
+      function wheelCancelRaf() {
+        if (wheelRaf) {
+          cancelAnimationFrame(wheelRaf);
+          wheelRaf = null;
+        }
+      }
+
+      function wheelSnapToNearest() {
+        var target = Math.round(wheelRotation / wheelAngleStep) * wheelAngleStep;
+        var start = wheelRotation;
+        var startTime = performance.now();
+        var duration = 320;
+
+        function ease(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function tick(now) {
+          var t = Math.min(1, (now - startTime) / duration);
+          wheelSetRotation(start + (target - start) * ease(t));
+          if (t < 1) {
+            wheelRaf = requestAnimationFrame(tick);
+          }
+        }
+
+        wheelCancelRaf();
+        wheelRaf = requestAnimationFrame(tick);
+      }
+
+      function wheelRunMomentum() {
+        var v = wheelVelocity * 16; // degrees per ~frame, seeded from drag speed
+
+        function step() {
+          v *= 0.94;
+          if (Math.abs(v) > 0.05) {
+            wheelSetRotation(wheelRotation + v);
+            wheelRaf = requestAnimationFrame(step);
+          } else {
+            wheelSnapToNearest();
+          }
+        }
+
+        wheelCancelRaf();
+        if (Math.abs(v) > 0.05) {
+          wheelRaf = requestAnimationFrame(step);
+        } else {
+          wheelSnapToNearest();
+        }
+      }
+
+      function wheelPointerDown(e) {
+        wheelDragging = true;
+        skillsWheel.classList.add('is-dragging');
+        wheelDragStartX = e.clientX;
+        wheelDragStartRotation = wheelRotation;
+        wheelLastX = e.clientX;
+        wheelLastT = performance.now();
+        wheelVelocity = 0;
+        wheelCancelRaf();
+        if (skillsWheel.setPointerCapture) {
+          skillsWheel.setPointerCapture(e.pointerId);
+        }
+      }
+
+      function wheelPointerMove(e) {
+        if (!wheelDragging) return;
+        var now = performance.now();
+        var dx = e.clientX - wheelDragStartX;
+        wheelSetRotation(wheelDragStartRotation + dx * wheelDragSensitivity);
+
+        var dt = now - wheelLastT;
+        if (dt > 0) {
+          wheelVelocity = ((e.clientX - wheelLastX) * wheelDragSensitivity) / dt;
+        }
+        wheelLastX = e.clientX;
+        wheelLastT = now;
+      }
+
+      function wheelPointerUp() {
+        if (!wheelDragging) return;
+        wheelDragging = false;
+        skillsWheel.classList.remove('is-dragging');
+        wheelRunMomentum();
+      }
+
+      skillsWheel.addEventListener('pointerdown', wheelPointerDown);
+      skillsWheel.addEventListener('pointermove', wheelPointerMove);
+      skillsWheel.addEventListener('pointerup', wheelPointerUp);
+      skillsWheel.addEventListener('pointercancel', wheelPointerUp);
+
+      wheelLayout();
+      window.addEventListener('resize', wheelLayout);
+    }
+  }
 });

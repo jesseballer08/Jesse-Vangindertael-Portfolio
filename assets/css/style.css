@@ -651,7 +651,20 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* ---------- Soft skills: glitch title + animated card deck ---------- */
+/* ---------- Soft skills: glitch title + drag-to-spin card wheel ---------- */
+
+.skills-hero {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.skills-hero .page-intro {
+  margin: 0 auto;
+}
 
 .skills-hero-title {
   position: relative;
@@ -662,6 +675,7 @@ a {
   display: block;
   position: relative;
   z-index: 1;
+  font-size: clamp(64px, 11vw, 160px);
 }
 
 .skills-hero-title .glitch-layer-2 {
@@ -675,17 +689,6 @@ a {
   animation: skillsGlitch 4.2s ease-in-out infinite;
 }
 
-.skills-hero-bar {
-  position: absolute;
-  top: -8%;
-  left: 36%;
-  width: 14px;
-  height: 116%;
-  background: var(--accent);
-  opacity: 0.85;
-  z-index: 0;
-}
-
 @keyframes skillsGlitch {
   0%, 100% { transform: translate(0, 0); }
   20% { transform: translate(5px, -3px); }
@@ -695,22 +698,54 @@ a {
 }
 
 .skills-deck-section {
-  padding: 60px 0 180px;
+  padding: 20px 0 180px;
 }
 
-.skills-deck {
+.skills-wheel {
   position: relative;
-  height: 420px;
   max-width: 900px;
+  height: 460px;
   margin: 0 auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skills-wheel.is-dragging {
+  cursor: grabbing;
+}
+
+.skills-wheel-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.skills-wheel-arc {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+.skills-wheel-cards {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .skill-card {
-  --rot: 0deg;
-  --x: 0px;
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 0;
+  left: 0;
   width: 190px;
   min-height: 230px;
   box-sizing: border-box;
@@ -722,8 +757,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--rot));
-  animation: skillCycle 12s ease-in-out infinite;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  will-change: transform;
 }
 
 .skill-card-index {
@@ -750,50 +785,77 @@ a {
   opacity: 0.75;
 }
 
-.skill-card:nth-child(1) { --rot: -16deg; --x: -260px; animation-delay: 0s; }
-.skill-card:nth-child(2) { --rot: -9deg;  --x: -155px; animation-delay: 2s; }
-.skill-card:nth-child(3) { --rot: -3deg;  --x: -52px;  animation-delay: 4s; }
-.skill-card:nth-child(4) { --rot: 3deg;   --x: 52px;   animation-delay: 6s; }
-.skill-card:nth-child(5) { --rot: 9deg;   --x: 155px;  animation-delay: 8s; }
-.skill-card:nth-child(6) { --rot: 16deg;  --x: 260px;  animation-delay: 10s; }
-
-@keyframes skillCycle {
-  0%, 16.67%, 100% {
-    transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--rot)) translateY(0) scale(1);
-    background: var(--bg);
-    color: var(--fg);
-    z-index: 1;
-  }
-  6.25%, 10.5% {
-    transform: translate(-50%, -50%) translateX(calc(var(--x) * 0.25)) rotate(calc(var(--rot) * 0.15)) translateY(-40px) scale(1.18);
-    background: var(--fg);
-    color: var(--bg);
-    z-index: 10;
-  }
+.skills-wheel-hint {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  pointer-events: none;
+  margin: 0;
 }
 
 @media (max-width: 860px) {
-  .skills-deck {
+  .skills-hero {
+    min-height: 0;
+    padding: 20px 0;
+  }
+
+  .skills-wheel {
     height: auto;
+    cursor: default;
+  }
+
+  .skills-wheel-track,
+  .skills-wheel-hint {
+    display: none;
+  }
+
+  .skills-wheel-cards {
+    position: static;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 100%;
   }
 
   .skill-card {
-    position: static;
+    position: static !important;
     width: 100%;
     transform: none !important;
-    animation: none !important;
+    opacity: 1 !important;
     background: var(--bg) !important;
     color: var(--fg) !important;
+    z-index: auto !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-card { animation: none; }
   .skills-hero-title .glitch-layer-2 { animation: none; opacity: 0; }
+
+  .skills-wheel-track,
+  .skills-wheel-hint {
+    display: none;
+  }
+
+  .skills-wheel-cards {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .skill-card {
+    position: static;
+    transform: none;
+    opacity: 1;
+    background: var(--bg);
+    color: var(--fg);
+  }
 }
 
 .page-intro {
