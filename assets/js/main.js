@@ -286,12 +286,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
       function wheelDrawTrack(hubX, hubY) {
         if (!wheelTrackPath) return;
-        // Drawn at a small radius near the hub (well above the cards) as a
-        // light decorative cue, rather than along the cards' own radius —
-        // the cards overlap enough at that radius to hide it completely.
+        // Drawn at a small radius near the hub (just below the side cards)
+        // as a light decorative cue, rather than along the cards' own
+        // radius — the cards overlap enough at that radius to hide it
+        // completely. Bulges upward, into the card area, toward the hub.
         var trackR = 46;
         var d = 'M ' + (hubX - trackR) + ' ' + hubY +
-          ' A ' + trackR + ' ' + trackR + ' 0 0 0 ' + (hubX + trackR) + ' ' + hubY;
+          ' A ' + trackR + ' ' + trackR + ' 0 0 1 ' + (hubX + trackR) + ' ' + hubY;
         wheelTrackPath.setAttribute('d', d);
       }
 
@@ -299,7 +300,11 @@ document.addEventListener('DOMContentLoaded', function () {
         var w = skillsWheel.clientWidth;
         wheelRadius = Math.min(240, Math.max(140, w * 0.34));
         var hubX = w / 2;
-        var hubY = 0;
+        // The hub sits near the bottom of the wheel, with cards arcing
+        // upward from it — the focused (front) card ends up highest, the
+        // side cards lowest, so spinning the wheel moves cards bottom to
+        // top rather than top to bottom.
+        var hubY = Math.min(380, skillsWheel.clientHeight - 140);
 
         wheelDrawTrack(hubX, hubY);
 
@@ -307,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
           var angle = wheelNormalizeAngle(wheelBaseAngles[i] + wheelRotation);
           var rad = (angle * Math.PI) / 180;
           var x = hubX + wheelRadius * Math.sin(rad);
-          var y = hubY + wheelRadius * Math.cos(rad);
+          var y = hubY - wheelRadius * Math.cos(rad);
           var closeness = Math.max(0, 1 - Math.abs(angle) / 90);
           var scale = 1 + closeness * 0.55;
           var visible = Math.max(0, 1 - Math.max(0, Math.abs(angle) - 70) / 45);

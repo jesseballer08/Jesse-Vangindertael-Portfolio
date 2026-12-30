@@ -675,7 +675,13 @@ a {
   display: block;
   position: relative;
   z-index: 1;
-  font-size: clamp(64px, 11vw, 160px);
+  font-size: clamp(48px, 9vw, 120px);
+}
+
+@media (min-width: 861px) {
+  .skills-hero-title .glitch-layer {
+    white-space: nowrap;
+  }
 }
 
 .skills-hero-title .glitch-layer-2 {
@@ -704,7 +710,7 @@ a {
 .skills-wheel {
   position: relative;
   max-width: 900px;
-  height: 460px;
+  height: 540px;
   margin: 0 auto;
   cursor: grab;
   touch-action: pan-y;
