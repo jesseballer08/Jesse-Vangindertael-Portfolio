@@ -144,8 +144,8 @@ a {
 
 .hero h1 {
   font-family: var(--sans);
-  font-weight: 700;
-  font-size: clamp(48px, 9vw, 100px);
+  font-weight: 800;
+  font-size: clamp(48px, 8vw, 96px);
   line-height: 0.95;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -538,7 +538,7 @@ a {
 .about-copy h1 {
   font-family: var(--sans);
   font-weight: 800;
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(48px, 8vw, 96px);
   text-transform: uppercase;
   letter-spacing: -0.01em;
   margin: 0 0 24px;
@@ -639,9 +639,12 @@ a {
 }
 
 .contact-hero h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 5vw, 64px);
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  font-size: clamp(48px, 8vw, 96px);
   margin: 0 0 24px;
   max-width: 18ch;
 }
@@ -686,9 +689,12 @@ a {
 }
 
 .page-hero h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 5vw, 64px);
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  font-size: clamp(48px, 8vw, 96px);
   margin: 0 0 20px;
   max-width: 18ch;
 }
@@ -776,14 +782,6 @@ a {
   display: inline-block;
   margin: 0 auto;
   max-width: none;
-}
-
-/* ".page-hero h1" (one class + one element) is more specific than a
-   bare ".skills-hero-title" class selector, so the big title size has
-   to be set on a selector of at least matching specificity, or the
-   generic 36-64px heading size silently wins instead. */
-.page-hero h1.skills-hero-title {
-  font-size: clamp(56px, 11vw, 160px);
 }
 
 @media (min-width: 861px) {
