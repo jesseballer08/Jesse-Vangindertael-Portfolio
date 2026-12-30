@@ -827,7 +827,7 @@ a {
 
 .contact-social-row a:hover {
   border-color: var(--fg);
-  color: var(--accent);
+  font-weight: 900;
 }
 
 /* ---------- Generic content page ---------- */
@@ -1306,7 +1306,7 @@ a {
   margin-bottom: 32px;
 }
 
-.project-back:hover { color: var(--accent); }
+.project-back:hover { color: var(--fg); font-weight: 900; }
 
 .project-detail-hero h1 {
   font-family: var(--sans);
