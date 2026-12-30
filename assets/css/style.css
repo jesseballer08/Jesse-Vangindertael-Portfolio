@@ -654,7 +654,7 @@ a {
 /* ---------- Soft skills: glitch title + drag-to-spin card wheel ---------- */
 
 .skills-hero {
-  min-height: 62vh;
+  min-height: 88vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -719,7 +719,7 @@ a {
 }
 
 .skills-deck-section {
-  padding: 20px 0 180px;
+  padding: 110px 0 180px;
 }
 
 .skills-wheel {
