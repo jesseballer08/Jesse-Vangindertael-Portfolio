@@ -654,7 +654,7 @@ a {
 /* ---------- Soft skills: glitch title + drag-to-spin card wheel ---------- */
 
 .skills-hero {
-  min-height: 88vh;
+  min-height: 48vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -667,8 +667,14 @@ a {
 }
 
 .skills-hero-title {
+  /* Overrides the generic .page-hero h1 rule (max-width: 18ch, an
+     asymmetric margin meant for the smaller left-aligned titles on
+     other pages) so this large centered title can't inherit a
+     constraint that nudges it off-center. */
   position: relative;
   display: inline-block;
+  margin: 0 auto;
+  max-width: none;
 }
 
 .skills-hero-title .glitch-layer {
