@@ -10,6 +10,48 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // --- A/B test: About-page CTA button (Data-driven Design assignment) ---
+  // Hypothesis: a direct "View my work" CTA in the About hero increases
+  // click-through to the Projects page, compared to relying on the nav only.
+  // Visitors are split 50/50 client-side and the split is remembered in
+  // localStorage so a returning visitor always sees the same variant.
+  (function () {
+    var ctaRow = document.getElementById('about-cta-row');
+    if (!ctaRow) return; // only runs on the About page
+
+    var STORAGE_KEY = 'ab_about_cta_variant';
+    var variant = localStorage.getItem(STORAGE_KEY);
+    if (!variant) {
+      variant = Math.random() < 0.5 ? 'control' : 'treatment';
+      try { localStorage.setItem(STORAGE_KEY, variant); } catch (e) {}
+    }
+
+    if (window.posthog) {
+      posthog.capture('ab_about_cta_exposure', { variant: variant });
+    }
+
+    if (variant === 'treatment') {
+      ctaRow.style.display = '';
+      var ctaLink = document.getElementById('about-cta-link');
+      if (ctaLink) {
+        ctaLink.addEventListener('click', function () {
+          if (window.posthog) {
+            posthog.capture('about_to_projects_click', { variant: variant, source: 'cta' });
+          }
+        });
+      }
+    }
+
+    var navProjectsLink = document.querySelector('.nav-links a[href="projects.html"]');
+    if (navProjectsLink) {
+      navProjectsLink.addEventListener('click', function () {
+        if (window.posthog) {
+          posthog.capture('about_to_projects_click', { variant: variant, source: 'nav' });
+        }
+      });
+    }
+  })();
+
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
 
