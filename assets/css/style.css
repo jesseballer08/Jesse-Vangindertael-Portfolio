@@ -643,11 +643,157 @@ a {
   max-width: 18ch;
 }
 
-.page-hero h1.workflow-hero-title {
+.page-hero h1.workflow-hero-title,
+.page-hero h1.skills-hero-title {
   font-family: var(--sans);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.01em;
+}
+
+/* ---------- Soft skills: glitch title + animated card deck ---------- */
+
+.skills-hero-title {
+  position: relative;
+  display: inline-block;
+}
+
+.skills-hero-title .glitch-layer {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.skills-hero-title .glitch-layer-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+  opacity: 0.5;
+  animation: skillsGlitch 4.2s ease-in-out infinite;
+}
+
+.skills-hero-bar {
+  position: absolute;
+  top: -8%;
+  left: 36%;
+  width: 14px;
+  height: 116%;
+  background: var(--accent);
+  opacity: 0.85;
+  z-index: 0;
+}
+
+@keyframes skillsGlitch {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(5px, -3px); }
+  40% { transform: translate(-4px, 2px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(-5px, -2px); }
+}
+
+.skills-deck-section {
+  padding: 60px 0 180px;
+}
+
+.skills-deck {
+  position: relative;
+  height: 420px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.skill-card {
+  --rot: 0deg;
+  --x: 0px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190px;
+  min-height: 230px;
+  box-sizing: border-box;
+  padding: 22px;
+  border: 1px solid var(--fg);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--rot));
+  animation: skillCycle 12s ease-in-out infinite;
+}
+
+.skill-card-index {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.skill-card h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.skill-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.skill-card:nth-child(1) { --rot: -16deg; --x: -260px; animation-delay: 0s; }
+.skill-card:nth-child(2) { --rot: -9deg;  --x: -155px; animation-delay: 2s; }
+.skill-card:nth-child(3) { --rot: -3deg;  --x: -52px;  animation-delay: 4s; }
+.skill-card:nth-child(4) { --rot: 3deg;   --x: 52px;   animation-delay: 6s; }
+.skill-card:nth-child(5) { --rot: 9deg;   --x: 155px;  animation-delay: 8s; }
+.skill-card:nth-child(6) { --rot: 16deg;  --x: 260px;  animation-delay: 10s; }
+
+@keyframes skillCycle {
+  0%, 16.67%, 100% {
+    transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--rot)) translateY(0) scale(1);
+    background: var(--bg);
+    color: var(--fg);
+    z-index: 1;
+  }
+  6.25%, 10.5% {
+    transform: translate(-50%, -50%) translateX(calc(var(--x) * 0.25)) rotate(calc(var(--rot) * 0.15)) translateY(-40px) scale(1.18);
+    background: var(--fg);
+    color: var(--bg);
+    z-index: 10;
+  }
+}
+
+@media (max-width: 860px) {
+  .skills-deck {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .skill-card {
+    position: static;
+    width: 100%;
+    transform: none !important;
+    animation: none !important;
+    background: var(--bg) !important;
+    color: var(--fg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card { animation: none; }
+  .skills-hero-title .glitch-layer-2 { animation: none; opacity: 0; }
 }
 
 .page-intro {
