@@ -1838,7 +1838,14 @@ a {
 
   .nav-links.open {
     height: calc(100vh - 121px);
+    height: calc(100dvh - 121px);
     border-bottom: 1px solid var(--line);
+  }
+
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
+    height: 100%;
   }
 
   .nav-links li { border-top: 1px solid var(--line); }

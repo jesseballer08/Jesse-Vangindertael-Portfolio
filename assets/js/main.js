@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.addEventListener('click', function () {
       var isOpen = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.documentElement.classList.toggle('nav-open', isOpen);
     });
 
     // Close menu when a link is clicked (useful on mobile)
@@ -66,6 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function () {
         links.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('nav-open');
       });
     });
   }
