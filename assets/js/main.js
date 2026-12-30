@@ -119,14 +119,35 @@ document.addEventListener('DOMContentLoaded', function () {
     el.classList.add('is-converged');
   }
 
+  // Letter-by-letter "flip" effect for the Soft skills title: each
+  // letter flips down into place like a card turning over, echoing the
+  // cards that tilt and spin in the wheel below it.
+  function flipReveal(el) {
+    var text = el.textContent;
+    el.textContent = '';
+    var i = 0;
+    text.split('').forEach(function (ch) {
+      var span = document.createElement('span');
+      span.className = 'flip-letter';
+      span.style.transitionDelay = (i * 0.04) + 's';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      el.appendChild(span);
+      i++;
+    });
+    void el.offsetWidth;
+    el.classList.add('is-flipped');
+  }
+
   // Scroll-triggered entrance: fade/slide for [.reveal], scramble for
   // [data-scramble], typewriter for [data-typewriter], letter-build for
-  // [data-build], word-converge for [data-converge]
+  // [data-build], word-converge for [data-converge], letter-flip for
+  // [data-flip]
   var revealEls = document.querySelectorAll('.reveal');
   var scrambleEls = document.querySelectorAll('[data-scramble]');
   var typewriterEls = document.querySelectorAll('[data-typewriter]');
   var buildEls = document.querySelectorAll('[data-build]');
   var convergeEls = document.querySelectorAll('[data-converge]');
+  var flipEls = document.querySelectorAll('[data-flip]');
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
@@ -147,6 +168,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (el.hasAttribute('data-converge')) {
           convergeReveal(el);
         }
+        if (el.hasAttribute('data-flip')) {
+          flipReveal(el);
+        }
         obs.unobserve(el);
       });
     }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
@@ -156,6 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
     typewriterEls.forEach(function (el) { revealObserver.observe(el); });
     buildEls.forEach(function (el) { revealObserver.observe(el); });
     convergeEls.forEach(function (el) { revealObserver.observe(el); });
+    flipEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
