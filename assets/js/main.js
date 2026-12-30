@@ -50,9 +50,35 @@ document.addEventListener('DOMContentLoaded', function () {
     update();
   }
 
-  // Scroll-triggered entrance: fade/slide for [.reveal], scramble for [data-scramble]
+  // Typewriter-in effect, used for the Projects title: letters are typed
+  // out in sequence with a blinking caret, like something being actively
+  // worked on, rather than the About page's random-scramble settle.
+  function typewriterReveal(el) {
+    var finalText = el.textContent;
+    el.setAttribute('aria-label', finalText);
+    el.textContent = '';
+    var caret = document.createElement('span');
+    caret.className = 'typewriter-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    el.appendChild(caret);
+    var i = 0;
+    function typeNext() {
+      if (i < finalText.length) {
+        caret.insertAdjacentText('beforebegin', finalText.charAt(i));
+        i++;
+        setTimeout(typeNext, 55 + Math.random() * 55);
+      } else {
+        setTimeout(function () { caret.classList.add('is-done'); }, 1200);
+      }
+    }
+    typeNext();
+  }
+
+  // Scroll-triggered entrance: fade/slide for [.reveal], scramble for
+  // [data-scramble], typewriter for [data-typewriter]
   var revealEls = document.querySelectorAll('.reveal');
   var scrambleEls = document.querySelectorAll('[data-scramble]');
+  var typewriterEls = document.querySelectorAll('[data-typewriter]');
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
@@ -64,12 +90,16 @@ document.addEventListener('DOMContentLoaded', function () {
         if (el.hasAttribute('data-scramble')) {
           scrambleReveal(el);
         }
+        if (el.hasAttribute('data-typewriter')) {
+          typewriterReveal(el);
+        }
         obs.unobserve(el);
       });
     }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
 
     revealEls.forEach(function (el) { revealObserver.observe(el); });
     scrambleEls.forEach(function (el) { revealObserver.observe(el); });
+    typewriterEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
