@@ -298,13 +298,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
       function wheelLayout() {
         var w = skillsWheel.clientWidth;
-        wheelRadius = Math.min(240, Math.max(140, w * 0.34));
+        wheelRadius = Math.min(320, Math.max(170, w * 0.4));
         var hubX = w / 2;
         // The hub sits near the bottom of the wheel, with cards arcing
         // upward from it — the focused (front) card ends up highest, the
         // side cards lowest, so spinning the wheel moves cards bottom to
         // top rather than top to bottom.
-        var hubY = Math.min(380, skillsWheel.clientHeight - 140);
+        var hubY = Math.min(460, skillsWheel.clientHeight - 160);
 
         wheelDrawTrack(hubX, hubY);
 
