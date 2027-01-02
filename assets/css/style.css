@@ -393,6 +393,7 @@ a {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   padding: 16px 28px;
+  color: var(--fg);
   border: 1px solid var(--fg);
   border-radius: 999px;
   transition: background 0.2s ease, color 0.2s ease;
@@ -790,7 +791,7 @@ a {
 }
 
 .contact-submit:hover {
-  background: var(--accent);
+  font-weight: 900;
 }
 
 .contact-direct-section {
